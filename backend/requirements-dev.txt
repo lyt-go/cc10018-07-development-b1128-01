@@ -1,0 +1,4 @@
+# 仅测试需要：TestClient 依赖 httpx，pytest 用于跑 backend/tests。
+# 运行：.venv/bin/pip install -r requirements-dev.txt && .venv/bin/python -m pytest -q
+httpx==0.29.0
+pytest==9.2.0

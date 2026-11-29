@@ -70,3 +70,21 @@ body { margin: 0; background: #f6f8fb; color: #1f2937; }
 .analysis-chart { display: flex; align-items: flex-end; gap: 8px; height: 160px; padding: 12px 0; }
 .analysis-bar { flex: 1; border-radius: 4px 4px 0 0; background: var(--brand); min-width: 24px; position: relative; transition: height 0.4s; }
 .analysis-bar span { position: absolute; bottom: -20px; left: 50%; transform: translateX(-50%); font-size: 10px; color: var(--muted); white-space: nowrap; }
+/* 航次批量派班 */
+.inline-field { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--muted); }
+.inline-field select { padding: 6px 10px; border: 1px solid var(--border); border-radius: 6px; font-size: 13px; }
+.notice { background: #eff6ff; border: 1px solid #bfdbfe; color: #1e3a8a; border-radius: 6px; padding: 8px 12px; font-size: 13px; }
+.notice.error-text { background: #fef2f2; border-color: #fecaca; color: #b42318; }
+.plan-summary { background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; font-size: 13px; color: #334155; }
+.section-title { font-size: 14px; margin: 18px 0 8px; }
+.desk-row { display: flex; gap: 12px; align-items: flex-end; margin-bottom: 8px; }
+.hint-cell { max-width: 320px; color: var(--muted); }
+.hint-cell .link { display: block; margin-top: 4px; }
+.muted { color: var(--muted); font-size: 12px; }
+.tag { display: inline-block; border-radius: 999px; padding: 1px 8px; font-size: 12px; }
+.tag-ok { background: #dcfce7; color: #166534; }
+.tag-warn { background: #fef3c7; color: #92400e; }
+.tag-danger { background: #fee2e2; color: #b91c1c; }
+.tag-muted { background: #e5e7eb; color: #374151; }
+.data-table.compact th, .data-table.compact td { padding: 4px 6px; }
+.data-table.compact input, .data-table.compact select { width: 100%; padding: 4px 6px; border: 1px solid var(--border); border-radius: 4px; }

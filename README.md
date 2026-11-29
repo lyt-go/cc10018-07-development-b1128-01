@@ -69,6 +69,25 @@ npm run dev
 | 评价报告 | `assessment_report` | 报告档案 | 报告标题、监测周期、评价海域 |
 | 协作单位 | `cooperation_unit` | 协作档案 | 单位名称、协作内容、协作周期 |
 
+## 航次批量派班
+
+调查航次的采样班次不再逐条派班：班长在「航次批量派班」页面一次选定多个采样班次送审，
+协作单位在自己的协作台按「航次作业回执」的时段和受理范围接单。
+
+- 班长：`GET /api/voyage-dispatch/voyages/{voyage_id}` 查看当前作业安排，
+  `POST /api/voyage-dispatch/voyages/{voyage_id}/batches` 送审/重复提交，
+  `POST /api/voyage-dispatch/batches/{batch_id}/resubmit` 重发该批；
+- 协作台：`GET /api/voyage-dispatch/units/{unit_id}/desk` 看本单位班次、回执和可用名额，
+  `POST /api/voyage-dispatch/shifts/{shift_id}/accept|release|restore` 受理、释放、恢复；
+- 临时改派：`POST /api/voyage-dispatch/reassignments` 登记后，冲突班次置为「冲突」，
+  班长可用 `POST /api/voyage-dispatch/shifts/{shift_id}/reapply` 改派责任人后重新申请；
+- 回执：`GET /api/voyage-dispatch/receipts` 按单位/航次核对，成功受理才从该单位可用名额扣除，
+  释放返还、恢复重新扣除，重复受理返回原回执且不重复占名额。
+
+业务规则集中在 `backend/app/services/voyage_dispatch.py`：一个单位只能确认自己的作业项，
+同一人同一时段只能有一份有效接单（首尾相接的班次可以分别接单），同一航次同一时段
+不能被两份有效回执同时占用。
+
 ## 约定
 
 - 全部模块共享`frontend/src/views/WorkbenchView.vue|tsx`和一套资源路由。
